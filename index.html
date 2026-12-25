@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="HypoDear 的应用合集 · 建模、作品、小游戏与日常小工具">
+<meta name="theme-color" content="#faf8f3">
+<title>应用合集</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23faf8f3'/><g fill='%231b6b85'><rect x='6' y='6' width='9' height='9' rx='2.6'/><rect x='17' y='6' width='9' height='9' rx='2.6' opacity='.5'/><rect x='6' y='17' width='9' height='9' rx='2.6' opacity='.5'/><rect x='17' y='17' width='9' height='9' rx='2.6'/></g></svg>">
+<script>/* 主题引导：默认深色，只在手动切浅色后写入 hd-theme=light */
+(function(){try{var d=document.documentElement,l=localStorage.getItem('hd-theme')==='light';
+d.setAttribute('data-theme',l?'light':'dark');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',l?'#faf8f3':'#101216');}catch(e){}})();</script>
+<style>html{background:#101216}html[data-theme="light"]{background:#faf8f3}</style>
+<link rel="stylesheet" href="assets/hub.css">
+</head>
+<body class="root-page">
+<div class="hub" id="hub"></div>
+<script src="assets/hub.js"></script>
+<script>
+HDHub({
+  kind: 'dirs', dir: '', bar: false, readAll: false, foot: false,
+  kicker: 'web-server', title: '应用合集', go: '进入',
+  exclude: ['assets'],
+  categories: [
+    { id: 'play',  name: '玩一玩',   en: 'Play',  rule: /game|play|model|模型|建模|游戏/i },
+    { id: 'tools', name: '日常工具', en: 'Tools', rule: /tool|day|flac|script|工具/i }
+  ],
+  fallback: { id: 'more', name: '更多', en: 'More' },
+  items: [
+    { slug: 'modeling', cat: 'play', hero: true, name: '建模合集', en: 'Modeling', hue: 275,
+      icon: '<path d="M12 2.4 20.8 7.5v9L12 21.6 3.2 16.5v-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 2.4v9.2m0 0 8.8-4.1M12 11.6 3.2 7.5M12 11.6v10" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="12" cy="11.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="2.4" r=".9" fill="currentColor"/><circle cx="20.8" cy="7.5" r=".9" fill="currentColor"/><circle cx="20.8" cy="16.5" r=".9" fill="currentColor"/><circle cx="12" cy="21.6" r=".9" fill="currentColor"/><circle cx="3.2" cy="16.5" r=".9" fill="currentColor"/><circle cx="3.2" cy="7.5" r=".9" fill="currentColor"/>',
+      desc: 'Blender 建模作品预览。' },
+    { slug: 'arcade', cat: 'play', name: '作品合集', en: 'Works', hue: 198, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18M7 6.8h.01M9.6 6.8h.01"/><path d="M10.4 12.2l4.4 2.4-4.4 2.4z"/></g>',
+      desc: '独立网页作品。' },
+    { slug: 'minigame', cat: 'play', name: '小游戏合集', en: 'Mini Games', hue: 38, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h8a4.6 4.6 0 0 1 4.4 5.9l-.9 3a2.4 2.4 0 0 1-4.4.6l-.8-1.5H9.7l-.8 1.5a2.4 2.4 0 0 1-4.4-.6l-.9-3A4.6 4.6 0 0 1 8 8z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.7" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="17.4" cy="13.7" r=".8" fill="currentColor" stroke="none"/></g>',
+      desc: '轻量小游戏。' },
+    { slug: 'day', cat: 'tools', name: '倒数日', en: 'Countdown', hue: 212, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.8" width="17" height="15.7" rx="3.2"/><path d="M3.5 9.3h17M8 3.2v3.2M16 3.2v3.2"/><circle cx="12" cy="14.6" r="2.1"/></g>',
+      desc: '纪念日。', meta: '农历 · 节气' },
+    { slug: 'flac', cat: 'tools', name: 'FLAC 歌单', en: 'Lossless', hue: 330, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 14v-2.2a7.2 7.2 0 0 1 14.4 0V14"/><rect x="3.2" y="13" width="3.6" height="6.3" rx="1.8"/><rect x="17.2" y="13" width="3.6" height="6.3" rx="1.8"/></g>',
+      desc: '无缓存的在线无损歌单。', meta: '无损音频' },
+    { slug: 'userscripts', cat: 'tools', name: '脚本合集', en: 'Userscripts', hue: 262, unit: '个脚本', icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.2"/><path d="M9.2 9.4 6.7 12l2.5 2.6M14.8 9.4 17.3 12l-2.5 2.6M13.2 7.8l-2.4 8.4"/></g>',
+      desc: '一键安装的浏览器用户脚本。' }
+  ]
+});
+</script>
+</body>
+</html>
