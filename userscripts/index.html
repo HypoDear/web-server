@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="脚本合集 · 浏览器用户脚本，一键安装">
+<meta name="theme-color" content="#faf8f3">
+<title>脚本合集</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23faf8f3'/><g fill='%235b3fd0'><rect x='6' y='6' width='9' height='9' rx='2.6'/><rect x='17' y='6' width='9' height='9' rx='2.6' opacity='.5'/><rect x='6' y='17' width='9' height='9' rx='2.6' opacity='.5'/><rect x='17' y='17' width='9' height='9' rx='2.6'/></g></svg>">
+<script>/* 主题引导：默认深色，只在手动切浅色后写入 hd-theme=light */
+(function(){try{var d=document.documentElement,l=localStorage.getItem('hd-theme')==='light';
+d.setAttribute('data-theme',l?'light':'dark');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',l?'#faf8f3':'#101216');}catch(e){}})();</script>
+<style>html{background:#101216}html[data-theme="light"]{background:#faf8f3}</style>
+<link rel="stylesheet" href="../assets/hub.css">
+</head>
+<body>
+<div class="hub" id="hub"></div>
+<script src="../assets/hub.js"></script>
+<script>
+HDHub({
+  kind: 'userscript', dir: 'userscripts', back: '../',
+  kicker: 'Userscripts', title: '脚本合集',
+  searchHint: '搜索脚本名、作用网站',
+  categories: [ { id: 'global', name: '全站通用', en: 'Global' } ],
+  fallback: { id: 'site', name: '指定网站', en: 'Sites' },
+  emptyText: '目录里还没有脚本。把 .user.js 放进 userscripts/ 即可自动出现。',
+  items: [
+    { slug: 'adguarder-mobile', name: '去广告', en: 'AdGuarder', hue: 262, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 19 5.6v5.2c0 4.4-2.8 8.1-7 9.4-4.2-1.3-7-5-7-9.4V5.6z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></g>' }
+  ]
+});
+</script>
+</body>
+</html>

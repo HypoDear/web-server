@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="建模合集 · Blender 建模作品与交互预览页">
+<meta name="theme-color" content="#faf8f3">
+<title>建模合集</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23faf8f3'/><g fill='%231b6b85'><rect x='6' y='6' width='9' height='9' rx='2.6'/><rect x='17' y='6' width='9' height='9' rx='2.6' opacity='.5'/><rect x='6' y='17' width='9' height='9' rx='2.6' opacity='.5'/><rect x='17' y='17' width='9' height='9' rx='2.6'/></g></svg>">
+<script>/* 主题引导：默认深色，只在手动切浅色后写入 hd-theme=light */
+(function(){try{var d=document.documentElement,l=localStorage.getItem('hd-theme')==='light';
+d.setAttribute('data-theme',l?'light':'dark');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',l?'#faf8f3':'#101216');}catch(e){}})();</script>
+<style>html{background:#101216}html[data-theme="light"]{background:#faf8f3}</style>
+<link rel="stylesheet" href="../assets/hub.css">
+</head>
+<body>
+<div class="hub" id="hub"></div>
+<script src="../assets/hub.js"></script>
+<script>
+HDHub({
+  kind: 'html', dir: 'modeling', back: '../',
+  kicker: 'Modeling', title: '建模合集', go: '打开模型',
+  searchHint: '搜索模型名、场景、分类',
+  /* 分类：按用途自动归类；新文件没写 hd:category 时按名称/描述猜 */
+  categories: [
+    { id: 'model',   name: '模型预览', en: 'Preview',  rule: /preview|viewer|模型|预览|glb|gltf|three\.js|webgl/i },
+    { id: 'scene',   name: '场景展示', en: 'Scene',    rule: /scene|场景|env|lighting|灯光|hdri/i },
+    { id: 'asset',   name: '素材零件', en: 'Asset',    rule: /asset|道具|零件|prop|part/i }
+  ],
+  fallback: { id: 'other', name: '更多作品', en: 'More' },
+  /* 登记表：数组顺序 = 推荐顺序（hero 为大卡）。不登记的新游戏也会自动出现 */
+  items: [
+    { slug: 'aether', cat: 'model', name: '以太 · 云鹤衔月', en: 'Aether', hue: 38, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.8"/><ellipse cx="12" cy="12" rx="8.8" ry="4.1" transform="rotate(-26 12 12)"/><ellipse cx="12" cy="12" rx="8.6" ry="3.8" transform="rotate(36 12 12)" opacity=".55"/><circle cx="18.7" cy="6.8" r="1" fill="currentColor" stroke="none"/></g>',
+      desc: '黄赤浑仪与云鹤衔月。', meta: 'Blender · 3D' },
+    { slug: 'jade', cat: 'model', name: '青玉 · 机械键盘', en: 'Jade', hue: 160, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6.4" width="19.2" height="11.2" rx="2.8"/><path d="M5.8 10h.01M8.6 10h.01M11.4 10h.01M14.2 10h.01M17 10h.01M6.8 13.5h.01M17.2 13.5h.01M9.6 13.5h4.8"/></g>',
+      desc: '78 键热插拔机械键盘。', meta: 'Blender · 3D' }
+  ],
+  emptyText: '目录里还没有作品。把 html 放进 modeling/ 即可自动出现。'
+});
+</script>
+</body>
+</html>

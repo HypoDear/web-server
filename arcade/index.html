@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="作品合集 · 独立网页作品">
+<meta name="theme-color" content="#faf8f3">
+<title>作品合集</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23faf8f3'/><g fill='%231b6b85'><rect x='6' y='6' width='9' height='9' rx='2.6'/><rect x='17' y='6' width='9' height='9' rx='2.6' opacity='.5'/><rect x='6' y='17' width='9' height='9' rx='2.6' opacity='.5'/><rect x='17' y='17' width='9' height='9' rx='2.6'/></g></svg>">
+<script>/* 主题引导：默认深色，只在手动切浅色后写入 hd-theme=light */
+(function(){try{var d=document.documentElement,l=localStorage.getItem('hd-theme')==='light';
+d.setAttribute('data-theme',l?'light':'dark');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',l?'#faf8f3':'#101216');}catch(e){}})();</script>
+<style>html{background:#101216}html[data-theme="light"]{background:#faf8f3}</style>
+<link rel="stylesheet" href="../assets/hub.css">
+</head>
+<body>
+<div class="hub" id="hub"></div>
+<script src="../assets/hub.js"></script>
+<script>
+HDHub({
+  kind: 'html', dir: 'arcade', back: '../',
+  kicker: 'Works', title: '作品合集', go: '打开网页',
+  searchHint: '搜索网页名、玩法、分类',
+  categories: [
+    { id: 'game', name: '网页游戏', en: 'Games', rule: /游戏|射击|竞速|赛车|竞技|火线|飞驰|fps|shooter|racing|drift|game|play/i },
+    { id: 'tool', name: '网页工具', en: 'Tools', rule: /工具|转换|生成|计算|编辑|查看|tool|util|app/i }
+  ],
+  fallback: { id: 'more', name: '更多网页', en: 'More' },
+  items: [
+    { slug: 'zero', cat: 'game', name: '零界火线', en: 'Zero Frontline', hue: 8, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.4v3.9M12 17.7v3.9M2.4 12h3.9M17.7 12h3.9"/></g>',
+      desc: '5V5 像素团队竞技。', meta: '5V5 · 像素射击' },
+    { slug: 'forst', cat: 'game', name: '糖果飞车', en: 'Candy Rally', hue: 334, icon: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 20.5V4.2"/><path d="M5.2 5.4h11.1l-2.1 3.6 2.1 3.6H5.2"/><path d="M8.4 5.4v7.2M11.6 5.4v7.2" opacity=".5" stroke-width="1.1"/></g>',
+      desc: '糖果色赛道竞速。', meta: '竞速 · 六车三圈' }
+  ],
+  emptyText: '目录里还没有网页。把 html 放进 arcade/ 即可自动出现。'
+});
+</script>
+</body>
+</html>
